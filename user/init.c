@@ -11,6 +11,17 @@
 
 char *argv[] = {"sh", 0};
 
+static void
+mkdevfile(char *name, int major, int minor)
+{
+  int fd = open(name, O_RDWR);
+  if (fd >= 0) {
+    close(fd);
+    return;
+  }
+  mknod(name, major, minor);
+}
+
 int
 main(void)
 {
@@ -22,6 +33,11 @@ main(void)
   }
   dup(0); // stdout
   dup(0); // stderr
+
+  mkdevfile("null", NULL_MAJOR, NULL_MINOR);
+  mkdevfile("zero", NULL_MAJOR, ZERO_MINOR);
+  mkdevfile("nullstat", NULL_MAJOR, NULLSTAT_MINOR);
+  mkdevfile("rtc", RTC_MAJOR, 0);
 
   for (;;) {
     printf("init: starting sh\n");

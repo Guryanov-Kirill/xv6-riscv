@@ -22,8 +22,11 @@
 #define UART0_IRQ 10
 
 // virtio mmio interface
-#define VIRTIO0     0x10001000
-#define VIRTIO0_IRQ 1
+#define VIRTIO0       0x10001000
+#define VIRTIO0_IRQ   1
+#define RTC0          0x101000L
+#define RTC_TIME_LOW  0x0
+#define RTC_TIME_HIGH 0x4
 
 // core-local interrupt controller (CLINT)
 #define CLINT_BASE  0x02000000L
