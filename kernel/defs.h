@@ -23,6 +23,12 @@ void            consoleinit(void);
 void            consoleintr(int);
 void            consputc(int);
 
+// pseudo.c
+void            pseudoinit(void);
+
+// rtc.c
+void            rtcinit(void);
+
 // exec.c
 int             kexec(char*, char**);
 
